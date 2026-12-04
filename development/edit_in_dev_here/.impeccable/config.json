@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-12-04T18:54:53.892Z",
+        "reason": "Claude triage: L134 is the CSS triangle tail of the hero speech bubble, L169 is the divider between the two halves of the Ngsell feature card; neither is a one-sided accent stripe on a card"
+      }
+    ]
+  }
+}
