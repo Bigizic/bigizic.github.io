@@ -17,6 +17,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  html{overflow-x:clip}
   body{
     background:var(--ink);
     color:var(--paper);
@@ -24,32 +25,22 @@
     font-size:16px;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    overflow-x:clip;
   }
   /* faint paper grain + grid, like a manga page under lamp light */
-  /* back layer: grid on the left and right, the hero figure centred and blurred behind */
+  /* back layer: a soft glow and the grid across the whole page */
   .stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
   .stage .stage-grid{
     position:absolute;inset:0;
     background:
       linear-gradient(var(--line) 1px, transparent 1px) 0 0/48px 48px,
       linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/48px 48px;
-    -webkit-mask:linear-gradient(90deg,#000 0 18%,transparent 34% 66%,#000 82%);
-            mask:linear-gradient(90deg,#000 0 18%,transparent 34% 66%,#000 82%);
     opacity:.8;
+    display:none; /* grid hidden for now; delete this line to bring the squares back */
   }
   .stage .glow{position:absolute;left:50%;top:-20vh;width:120vw;height:90vh;transform:translateX(-50%);
     background:radial-gradient(closest-side, rgba(var(--glow-rgb),.22), transparent)}
-  .stage .figure{
-    position:absolute;left:50%;top:0;height:100vh;width:min(62vw,760px);
-    transform:translateX(-50%);will-change:transform;
-    background:url(/art/sun-warrior.jpg) center top/cover no-repeat;
-    filter:blur(1.5px) saturate(1.1);opacity:.5;
-    -webkit-mask:radial-gradient(ellipse 55% 72% at 50% 46%, #000 50%, transparent 100%);
-            mask:radial-gradient(ellipse 55% 72% at 50% 46%, #000 50%, transparent 100%);
-  }
-  .stage .fig-note{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--sun-hot);background:rgba(14,11,8,.7);padding:5px 9px;border-radius:5px;pointer-events:auto}
-  /* front layer gets a soft backing so text stays readable over the figure */
+  /* front layer gets a soft backing so text stays readable over the stickers */
   .chapter .chap-head, .row, .skill-card{backdrop-filter:blur(2px)}
   a{color:inherit}
   .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 24px}
@@ -213,6 +204,21 @@
   .store.wip{background:var(--ink-2);color:var(--paper);border-style:dashed;border-color:var(--sun)}
   .store.wip p{color:var(--paper-dim)}
 
+
+  /* ---------- hobby stickers: spread across the whole screen, fixed behind the content ---------- */
+  .stickers{position:fixed;inset:0;z-index:0;pointer-events:none;display:grid;place-items:center}
+  .collage{position:absolute;inset:0;opacity:.45}
+  .sticker{position:absolute;width:clamp(96px, 14vw, 230px);translate:-50% -50%}
+  .sticker img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+  /* day sticker by day, moonlit twin by night, crossfading in place */
+  .sticker img.night{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+  body[data-phase="night"] .sticker img.night{opacity:1}
+  body[data-phase="night"] .sticker img:not(.night){opacity:0}
+  @media (max-width:900px){
+    .collage{opacity:.42}
+    .sticker{width:clamp(84px, 27vw, 140px)}
+  }
+
   /* side projects */
   .side-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .side{display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:22px;border:1px solid var(--line);border-radius:8px;background:rgba(23,18,12,.86);transition:border-color .2s, transform .2s}
@@ -274,12 +280,10 @@
     --line:rgba(231,237,247,.12);
     --glow-rgb:156,194,255; --ember-rgb:123,108,255;
   }
-  body{transition:background-color .8s ease,color .8s ease}
-  .stage .figure, .panel img{transition:opacity .8s ease, filter .8s ease}
-  /* sun art by day, moon art by night: both layers stay loaded and crossfade */
-  .stage .figure.moon{background-image:url(/art/moon-warrior.jpg);opacity:0}
-  body[data-phase="night"] .stage .figure.sun{opacity:0}
-  body[data-phase="night"] .stage .figure.moon{opacity:.5}
+  /* fade only on a day/night switch, not on first load (usePhase adds .ready after first paint) */
+  body.ready{transition:background-color .8s ease,color .8s ease}
+  .ready .panel img, .ready .sticker img{transition:opacity .8s ease, filter .8s ease}
+  /* portrait: sun art by day, moon art by night, crossfading */
   .panel img.moon{position:absolute;inset:0;opacity:0}
   body[data-phase="night"] .panel img.moon{opacity:1}
   body[data-phase="night"] .sunburst{animation-duration:140s}

@@ -62,6 +62,12 @@ export function usePhase(): PhaseState {
     document.body.dataset.phase = state.phase;
   }, [state.phase]);
 
+  // Turn on the day/night fade only after the first paint, so the page never fades in on load.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
   const toggle = useCallback(() => {
     setOverride(state.phase === 'day' ? 'night' : 'day');
   }, [state.phase]);

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import type { PhaseState } from '../hooks/usePhase';
 
 const navItems = [
@@ -11,32 +11,13 @@ const navItems = [
   { label: 'Education', href: '#education' },
 ];
 
-/** Back layer: grid on the sides, the sun or moon warrior centred and drifting slowly on scroll. */
-export const Stage: React.FC = () => {
-  const sun = useRef<HTMLDivElement>(null);
-  const moon = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const onScroll = () => {
-      const y = window.scrollY;
-      const t = `translateX(-50%) translateY(${-y * 0.08}px) scale(${1 + Math.min(y, 1200) / 12000})`;
-      if (sun.current) sun.current.style.transform = t;
-      if (moon.current) moon.current.style.transform = t;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  return (
-    <div className="stage" aria-hidden="true">
-      <div className="glow" />
-      <div className="stage-grid" />
-      <div className="figure sun" ref={sun} />
-      <div className="figure moon" ref={moon} />
-    </div>
-  );
-};
+/** Back layer: a soft glow at the top and the grid down both sides. */
+export const Stage: React.FC = () => (
+  <div className="stage" aria-hidden="true">
+    <div className="glow" />
+    <div className="stage-grid" />
+  </div>
+);
 
 export const Nav: React.FC<{ phase: PhaseState }> = ({ phase }) => (
   <nav>
