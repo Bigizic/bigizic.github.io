@@ -17,8 +17,7 @@ export const Hero: React.FC<{ phase: PhaseState }> = ({ phase }) => {
         </h1>
         <p className="lede">
           I'm Isaac Olalekan Ajibola, a software engineer who can't leave a "how does that work?" alone. I take
-          problems apart, then build the API, the app or the Shopify store that solves them. Right now that's{' '}
-          <b>Ngsell</b>, where merchants in Nigeria run their online store just by chatting.
+          problems apart to see what makes them tick, and I don't stop until they make sense.
         </p>
         <div className="links">
           <a className="chip" href={`mailto:${contact.email}`}>

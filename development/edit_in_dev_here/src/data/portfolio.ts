@@ -87,12 +87,6 @@ export const sideProjects: Side[] = [
     url: 'https://githubstats.isaacajibola.com',
   },
   {
-    label: 'Blog',
-    title: 'Notes and write-ups',
-    blurb: 'What I learn while building, written down.',
-    url: 'https://blog.isaacajibola.com',
-  },
-  {
     label: 'Directory',
     title: 'See everything →',
     blurb: 'Every subdomain I run, in one place.',
