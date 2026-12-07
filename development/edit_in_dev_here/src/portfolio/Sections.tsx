@@ -22,9 +22,8 @@ export const NowBuilding: React.FC = () => (
         <h3>Ngsell</h3>
         <div className="role">Founder &amp; engineer · 2026 – now</div>
         <p>
-          An online store builder for Nigerian merchants, with an assistant that does the work. Add products, take
-          payments in naira and track orders, just by chatting or sending a voice note. I build all of it: the API,
-          the merchant web app, the iOS and Android app, admin and support.
+          An online store builder for Nigerian businesses, with an assistant that does the work. Add products, take
+          payments in naira and track orders, just by chatting or sending a voice note.
         </p>
         <span className="go">Visit ngsell.com →</span>
       </div>
