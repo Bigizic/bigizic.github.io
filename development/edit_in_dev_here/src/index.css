@@ -75,8 +75,9 @@
     transform-style:preserve-3d;transform-origin:left center;
     transition:transform .85s cubic-bezier(.3,.65,.2,1);
   }
-  .sheet.flipped{transform:rotateY(-180deg)}
+  /* the sheet's turn (rotateY) is set inline, with a small depth per sheet for Safari */
   .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .face.front{transform:rotateY(0deg)}
   .face.back{transform:rotateY(180deg)}
   .sheet.flipped .face.front,.sheet:not(.flipped) .face.back{pointer-events:none}
   .book-shadow{position:absolute;inset:0;border-radius:4px;transition:left .85s ease,opacity .5s ease;box-shadow:0 22px 50px -18px rgba(20,30,40,.35),0 2px 6px rgba(20,30,40,.12)}

@@ -303,6 +303,25 @@ export const Notebook: React.FC<{ phase: PhaseState }> = ({ phase }) => {
     document.body.classList.toggle('on-cover', flipped === 0);
   }, [flipped]);
 
+  // the phone's browser bars take the notebook's colour: cover green, then the paper, day or night
+  useEffect(() => {
+    // wait a frame so the day/night colours are already in place
+    const id = requestAnimationFrame(() => {
+      const c = getComputedStyle(document.body)
+        .getPropertyValue(flipped === 0 ? '--cover' : '--paper')
+        .trim();
+      let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        document.head.appendChild(meta);
+      }
+      meta.content = c;
+      document.documentElement.style.backgroundColor = c;
+    });
+    return () => cancelAnimationFrame(id);
+  }, [flipped, phase.phase]);
+
   const goTo = (p: number) => {
     setNoteOpen(false);
     window.setTimeout(() => turnTo(flipsFor(spread, p)), 200);
@@ -328,7 +347,11 @@ export const Notebook: React.FC<{ phase: PhaseState }> = ({ phase }) => {
         <div className="frame">
         <div className={`book${spread && flipped === 0 ? ' closed' : ''}`} style={still} onClick={onBookClick}>
           <div className="book-shadow" />
-          <div className="leaf right" style={{ visibility: closedCover ? 'hidden' : undefined }}>
+          {/* the inside back cover: only drawn once the last sheet is turning or turned */}
+          <div
+            className="leaf right"
+            style={{ visibility: spread && (flipped === S || moving[S - 1]) ? undefined : 'hidden' }}
+          >
             {spread ? (
               <Inside>
                 <small>The end</small>
@@ -343,15 +366,27 @@ export const Notebook: React.FC<{ phase: PhaseState }> = ({ phase }) => {
           </div>
           {sheets.map((s, j) => {
             const turned = j < flipped;
-            const z = moving[j] ? 1000 + j : turned ? j + 1 : 2 * S - j;
-            // on a phone a turned page is off to the left: hide it so no edge peeks in
-            // while the book rests shut, only the cover shows: no paper edge around it
-            const hidden = (!spread && turned && !moving[j]) || (closedCover && j > 0);
+            // stacking order: a turning sheet on top, then the turned pile, then the unturned pile
+            const rank = moving[j] ? 3 * S + j : turned ? j + 1 : 2 * S - j;
+            // Only the pages you can see are drawn. iPhone Safari ignores z-index between flat
+            // pages in 3D and draws them all on top of each other, so the rest are hidden.
+            const showing = spread ? j === flipped || j === flipped - 1 : j === flipped;
+            const nearTurn = moving[j] || moving[j - 1] || moving[j + 1];
+            const hidden =
+              !(showing || nearTurn) ||
+              (!spread && turned && !moving[j]) || // on a phone a turned page is off to the left
+              (closedCover && j > 0); // while the book rests shut, only the cover shows
             return (
               <div
                 key={`${spread ? 's' : 'p'}${j}`}
                 className={`sheet${turned ? ' flipped' : ''}`}
-                style={{ zIndex: z, visibility: hidden ? 'hidden' : undefined, ...still }}
+                style={{
+                  zIndex: rank,
+                  // a hair of depth per sheet, so Safari also knows which one is on top
+                  transform: `translateZ(${(rank * 0.04).toFixed(2)}px) rotateY(${turned ? -180 : 0}deg)`,
+                  visibility: hidden ? 'hidden' : undefined,
+                  ...still,
+                }}
               >
                 <div className="face front">{s.front}</div>
                 <div className="face back">{s.back}</div>
