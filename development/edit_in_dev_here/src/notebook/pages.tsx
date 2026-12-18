@@ -131,10 +131,6 @@ export const buildPages = (projectsPerPage: number): Page[] => [
             <span className="k">Occupation</span>
             <span className="v">{cover.occupation}</span>
           </p>
-          <p className="f">
-            <span className="k">Qualification</span>
-            <span className="v">{cover.qualification}</span>
-          </p>
         </div>
         <p className="cover-hint">
           <span className="phone">swipe up to open ↑</span>
@@ -147,15 +143,6 @@ export const buildPages = (projectsPerPage: number): Page[] => [
     title: 'Hello',
     body: (
       <>
-        <figure className="photo">
-          <span className="tape l" />
-          <span className="tape r" />
-          <div className="pic">
-            <img className="sun" src="/art/sun-portrait.jpg" alt="Anime-style portrait of Isaac Ajibola in sunlight" />
-            <img className="moon" src="/art/moon-portrait.jpg" alt="Anime-style portrait of Isaac Ajibola in moonlight" />
-          </div>
-          <figcaption>yeah, that's me</figcaption>
-        </figure>
         <h2 className="hello">
           <u>Hello there!</u>
         </h2>
@@ -178,29 +165,6 @@ export const buildPages = (projectsPerPage: number): Page[] => [
         </h3>
         <p className="meta">{ngsell.role}</p>
         <p>{ngsell.blurb}</p>
-        <div className="shots">
-          <figure className="photo shot sent">
-            <span className="tape l" />
-            <span className="tape r" />
-            <div className="pic">
-              <img
-                src="/art/ngsell-chat-sent.jpg"
-                alt="A voice note asking the Ngsell assistant to add sandals in sizes 38 to 45, black, brown and white, at two prices"
-                loading="lazy"
-              />
-            </div>
-          </figure>
-          <figure className="photo shot reply">
-            <span className="tape c" />
-            <div className="pic">
-              <img
-                src="/art/ngsell-chat-reply.jpg"
-                alt="The assistant's reply: a drafted Sandals product card with Discard, Apply and Apply and make public"
-                loading="lazy"
-              />
-            </div>
-          </figure>
-        </div>
         <p>
           <a href={ngsell.url} {...ext}>
             Visit ngsell.com →

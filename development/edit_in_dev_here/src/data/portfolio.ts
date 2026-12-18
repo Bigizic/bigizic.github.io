@@ -15,7 +15,6 @@ export const contact = {
 export const cover = {
   name: 'Isaac Olalekan AJIBOLA',
   occupation: 'Software engineer',
-  qualification: 'Diploma, Software Engineering',
 };
 
 export const hello = {
