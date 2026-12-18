@@ -196,18 +196,6 @@
   .inside .note .hand{display:block;font-size:30px;line-height:1.2;margin:4px 0 10px}
   .inside small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
-  /* ---------- the photo on the Hello page ---------- */
-  .photo{
-    position:relative;margin:calc(var(--row) * .35) auto 0;width:calc(var(--row) * 6.2);
-    background:var(--polaroid);padding:6px 6px calc(var(--row) * .8);rotate:-2.5deg;
-    box-shadow:0 6px 14px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.18);
-  }
-  .photo .pic{position:relative;aspect-ratio:1/1;overflow:hidden;background:#eee}
-  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:opacity .6s ease}
-  .photo .tape{position:absolute;width:58px;height:19px;background:rgba(255,240,150,.7);box-shadow:0 1px 1px rgba(0,0,0,.06);top:-9px}
-  .photo .tape.l{left:-15px;rotate:-38deg}
-  .photo .tape.r{right:-15px;rotate:36deg}
-  .photo figcaption{position:absolute;left:0;right:0;bottom:0;height:calc(var(--row) * .8);display:grid;place-items:center;font-family:var(--hand);color:#1d3f99;font-size:calc(var(--row) * .62)}
   .hello{margin-top:calc(var(--row) * .55)}
 
   /* day / night pictures */
@@ -219,15 +207,6 @@
   .links li{white-space:nowrap}
   .links li span{display:inline-block;width:6em;color:var(--faint);font-size:.72em;letter-spacing:.06em;text-transform:uppercase}
 
-  /* the Ngsell chat: the message sent and the assistant's reply, two photos taped in overlapping */
-  .shots{display:flex;flex-direction:column;margin:calc(var(--row) * .55) 0 calc(var(--row) * .35)}
-  .photo.shot{margin:0;padding:5px}
-  .photo.shot.sent{width:min(76%,calc(var(--row) * 8.2));rotate:-3deg;margin-left:2%}
-  .photo.shot.reply{width:min(54%,calc(var(--row) * 6));rotate:3deg;margin:calc(var(--row) * -.15) 3% 0 auto;position:relative;z-index:1}
-  .photo.shot.sent .pic{aspect-ratio:760/400}
-  .photo.shot.reply .pic{aspect-ratio:845/912}
-  .photo.shot img{object-position:50% 50%}
-  .photo .tape.c{left:50%;translate:-50% 0;rotate:-4deg;top:-10px}
 
   /* hobby stickers stuck on the page, with the list underneath */
   .stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--row) * .3) 4px;list-style:none;margin:calc(var(--row) * .3) 0 0;padding:0 !important}
